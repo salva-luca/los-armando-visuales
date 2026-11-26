@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}</style></head><body>
+<title>Armando 15 años</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+/* Layout: columna de lectura de 1080px; cada parte del show es una "hoja" de papel con su color del caracol. */
+:root{
+  --papel:#f7f3e8; --papel-2:#ece5d2; --tinta:#1d1a16; --tinta-2:#5d554a;
+  --rojo:#d72229; --amarillo:#ebe046; --verde:#46ac48; --linea:#d9d0b9;
+  --hoja:#fffdf6; --sombra:rgba(40,30,10,.10); --pantalla:#0e0d0a;
+  --display:"Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto:"Inter Tight", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --papel:#17150f; --papel-2:#221f17; --tinta:#f1ecdf; --tinta-2:#b8ae9b;
+  --linea:#3a3428; --hoja:#1f1c15; --sombra:rgba(0,0,0,.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --papel:#17150f; --papel-2:#221f17; --tinta:#f1ecdf; --tinta-2:#b8ae9b;
+  --linea:#3a3428; --hoja:#1f1c15; --sombra:rgba(0,0,0,.4); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--papel);color:var(--tinta);font:16px/1.6 var(--texto);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:1080px;margin:0 auto;padding-block:40px 80px;display:grid;gap:72px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.05}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:800}
+p{margin:0;max-width:66ch}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2)}
+.lead{font-size:18px;color:var(--tinta-2)}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;font-weight:500}
+nav a{text-decoration:none;border-bottom:2px solid var(--linea)}
+nav a:hover,nav a:focus-visible{border-color:var(--rojo);outline:none}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center}
+.hero .logo{border-radius:50%;overflow:hidden;background:#fff;aspect-ratio:1;box-shadow:0 0 0 6px var(--hoja),0 8px 24px var(--sombra)}
+.hero .logo img{width:100%;height:100%;object-fit:cover;transform:scale(1.35) translateY(-6%)}
+.hero h1{font-size:clamp(46px,8vw,92px);font-weight:800;letter-spacing:-.02em}
+.hero h1 span{display:inline-block;color:var(--rojo)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--papel-2);color:var(--tinta);white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--tinta-2)}
+.chip.ok i{background:var(--verde)} .chip.prep i{background:var(--amarillo)}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero .logo{width:140px}}
+
+.franja{height:10px;display:grid;grid-template-columns:1fr 1fr 1fr;border-radius:2px;overflow:hidden}
+.franja b:nth-child(1){background:var(--rojo)}.franja b:nth-child(2){background:var(--amarillo)}.franja b:nth-child(3){background:var(--verde)}
+
+section{display:grid;gap:22px}
+
+/* La idea */
+.reglas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.regla{background:var(--hoja);padding:20px;border-top:6px solid var(--c);box-shadow:0 2px 0 var(--linea)}
+.regla p{font-size:15px;color:var(--tinta-2);margin-top:8px}
+@media (max-width:760px){.reglas{grid-template-columns:1fr}}
+
+/* Recorrido del show */
+.recorrido{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.recorrido li{display:grid;gap:6px;align-content:start;padding-top:12px;border-top:6px solid var(--c);min-width:0}
+.recorrido strong{font-family:var(--display);font-size:16px;line-height:1.15}
+.recorrido small{font-size:13px;color:var(--tinta-2);line-height:1.4}
+.recorrido .chip{justify-self:start;margin-top:4px}
+@media (max-width:760px){.recorrido{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.recorrido{grid-template-columns:1fr}}
+
+/* Partes */
+.bloque{background:var(--hoja);box-shadow:0 1px 0 var(--linea),0 10px 30px var(--sombra);display:grid;gap:26px;padding:clamp(20px,4vw,40px);border-left:10px solid var(--c)}
+.bloque header{display:grid;gap:10px}
+.bloque header .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.num{font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.08em;color:var(--c2, var(--c))}
+.texto{display:grid;gap:14px;font-size:16.5px}
+.pantalla{background:var(--pantalla);border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--linea)}
+.pantalla video{width:100%;aspect-ratio:16/9;background:var(--pantalla)}
+figure{margin:0;display:grid;gap:8px;min-width:0}
+figcaption{font-size:13.5px;color:var(--tinta-2)}
+.momentos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.momento{display:grid;gap:6px;font-size:15px}
+.momento b{font-family:var(--display);font-size:16px}
+.momento span{color:var(--tinta-2)}
+@media (max-width:760px){.momentos{grid-template-columns:1fr}}
+.refs-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.refs-mini img{aspect-ratio:16/9;object-fit:cover;width:100%}
+footer{font-size:13px;color:var(--tinta-2)}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="logo"><img src="img/logo.jpg" alt="Logo de Armando: caracol rojo, amarillo y verde"></div>
+  <div>
+    <p class="eyebrow">Visuales del show · avance · noviembre 2026</p>
+    <h1>Armando <span>15</span> años</h1>
+    <p class="lead" style="margin-top:12px">Lo que va a pasar en la pantalla durante el show aniversario. Cinco momentos, de la entrada en calor a la fiesta, hechos con las caras reales de la banda, el pingüino y el caracol.</p>
+    <div class="meta">
+      <span class="chip ok"><i></i>4 partes con video</span>
+      <span class="chip prep"><i></i>Cumbia vs. Rock en preparación</span>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Secciones">
+  <a href="#idea">La idea</a><a href="#recorrido">El show</a><a href="#b1">1 · Apertura</a><a href="#b2">2 · Pingüino</a><a href="#b3">3 · Dieguito</a><a href="#b4">4 · Cumbia vs. Rock</a><a href="#b5">5 · Caracoles</a>
+</nav>
+
+<div class="franja" aria-hidden="true"><b></b><b></b><b></b></div>
+
+<section id="idea">
+  <p class="eyebrow">La idea</p>
+  <h2>Quince vueltas del caracol</h2>
+  <p class="lead">Quince años de una banda no entran en un solo video. Por eso el show se arma como un recorrido por cinco universos distintos, que se sienten parte de lo mismo porque comparten tres cosas.</p>
+  <div class="reglas">
+    <div class="regla" style="--c:var(--rojo)"><h3>Papel rasgado</h3><p>Todo tiene algo de collage hecho a mano: papel kraft, recortes, bordes rotos, fotos reales. Cada momento suma su propio material encima, pero el papel siempre está.</p></div>
+    <div class="regla" style="--c:var(--amarillo)"><h3>Los colores del caracol</h3><p>El rojo, el amarillo y el verde del logo, sobre papel crudo. Cada momento carga más un color, y en el cierre aparecen los tres a pleno.</p></div>
+    <div class="regla" style="--c:var(--verde)"><h3>Las caras de la banda</h3><p>Los protagonistas son los Armando, siempre reconocibles. Si una idea no deja ver quién es quién, esa idea no va.</p></div>
+  </div>
+</section>
+
+<section id="recorrido">
+  <p class="eyebrow">El show</p>
+  <h2>De la entrada en calor a la fiesta</h2>
+  <ol class="recorrido">
+    <li style="--c:var(--rojo)"><strong>1 · Apertura</strong><small>Los Armando entran en calor y el caracol se queda en pantalla</small><span class="chip ok"><i></i>Lista</span></li>
+    <li style="--c:var(--amarillo)"><strong>2 · Universo Pingüino</strong><small>De vasija a pingüino, en un mundo de fiesta</small><span class="chip ok"><i></i>Primera versión</span></li>
+    <li style="--c:var(--tinta-2)"><strong>3 · Momento Dieguito</strong><small>Los Diegos se dibujan en blanco</small><span class="chip ok"><i></i>Lista</span></li>
+    <li style="--c:var(--verde)"><strong>4 · Cumbia vs. Rock</strong><small>La banda partida al medio</small><span class="chip prep"><i></i>En preparación</span></li>
+    <li style="--c:var(--rojo)"><strong>5 · Los mil caracoles</strong><small>El logo en veinte mundos</small><span class="chip ok"><i></i>Primera versión</span></li>
+  </ol>
+</section>
+
+<!-- PARTE 1 -->
+<article class="bloque" id="b1" style="--c:var(--rojo)">
+  <header>
+    <div class="top"><p class="num">PARTE 1</p><span class="chip ok"><i></i>Lista</span></div>
+    <h2>Los Armando entran en calor</h2>
+    <p class="lead">La apertura del show. Un minuto de video con la canción, y después el caracol acompaña el primer tema.</p>
+  </header>
+
+  <div class="texto">
+    <p>Se apagan las luces y aparece en pantalla una de las entradas en calor más famosas del fútbol: Diego en 1989, haciendo jueguitos al ritmo de Live Is Life, con la campera azul y el estadio lleno. Todo el mundo reconoce la escena.</p>
+    <p>Pero a los pocos segundos algo no cierra. El que salta y mira a la tribuna ya no es Diego: es uno de los Armando, con la misma ropa, la misma luz y el mismo grano de video viejo. Y después otro, y otro. Los ocho van pasando, cortados al ritmo de la canción, mezclados con los jueguitos originales, hasta que la imagen se funde con el logo.</p>
+  </div>
+
+  <figure>
+    <div class="pantalla"><video src="media/intro.mp4" poster="media/intro-poster.jpg" controls playsinline preload="metadata"></video></div>
+    <figcaption>Intro completa, con sonido. 1 minuto.</figcaption>
+  </figure>
+
+  <div class="momentos">
+    <div class="momento"><b>La entrada en calor</b><span>Cada integrante aparece una vez, en un primer plano donde se lo reconoce bien.</span></div>
+    <div class="momento"><b>Los jueguitos</b><span>Entre cara y cara vuelven los planos de Diego con la pelota, para que la referencia nunca se pierda.</span></div>
+    <div class="momento"><b>El pase al caracol</b><span>El último plano se funde con el logo y la canción baja de a poco. La banda entra a tocar.</span></div>
+  </div>
+
+  <div class="texto">
+    <h3>El caracol durante el primer tema</h3>
+    <p>Cuando termina la intro, el logo se queda en pantalla mientras suena el primer tema: el caracol armado con papel rasgado, con "15 años" abajo. No es una imagen quieta. Los papeles se levantan como si les entrara aire, el espiral se despega y vuelve a su lugar, la luz pasa por encima del papel. Dura unos tres minutos, sin cortes.</p>
+  </div>
+
+  <figure>
+    <div class="pantalla"><video src="media/logo-loop.mp4" poster="media/logo-poster.jpg" autoplay muted loop playsinline preload="auto"></video></div>
+    <figcaption>Fragmento del logo animado. En el show corre unos tres minutos.</figcaption>
+  </figure>
+</article>
+
+<!-- PARTE 2 -->
+<article class="bloque" id="b2" style="--c:var(--amarillo);--c2:#a99c10">
+  <header>
+    <div class="top"><p class="num">PARTE 2</p><span class="chip ok"><i></i>Primera versión</span></div>
+    <h2>Universo Pingüino</h2>
+    <p class="lead">La jarra pingüino, de vasija de barro a ícono esmaltado, en un mundo de fiesta.</p>
+  </header>
+  <div class="texto">
+    <p>Todo arranca en un altar en medio de la selva: una vasija de barro antigua que, de a poco, se convierte en pingüino y se esmalta de rojo brillante. A partir de ahí, el pingüino aparece en todas sus formas y desde todos los ángulos: gigante y visto desde abajo, en un espiral de jarras de colores, de papel rasgado, cubierto de mosaicos en un pasaje porteño, en primerísimo plano con una gota de esmalte cayendo y hasta visto desde adentro de la jarra.</p>
+    <p>Es un loop: corre el tiempo que dure el tema, y cada tanto aparece "armando" escrito en la cursiva del logo.</p>
+  </div>
+  <figure>
+    <div class="pantalla"><video src="media/pinguino-loop.mp4" poster="media/pinguino-poster.jpg" controls loop muted playsinline preload="metadata"></video></div>
+    <figcaption>El loop completo, 46 segundos.</figcaption>
+  </figure>
+</article>
+
+<!-- PARTE 3 -->
+<article class="bloque" id="b3" style="--c:var(--tinta-2)">
+  <header>
+    <div class="top"><p class="num">PARTE 3</p><span class="chip ok"><i></i>Lista</span></div>
+    <h2>Momento Dieguito</h2>
+    <p class="lead">Una pantalla en blanco donde los Diegos se van dibujando, uno por uno.</p>
+  </header>
+  <div class="texto">
+    <p>Las ilustraciones de Diego cobran vida como si alguien las estuviera dibujando en ese momento: el trazo avanza línea por línea, los ojos, el pelo, la boca, y después entra el color como acuarela. Cada Diego se queda un instante y se va, mientras en el otro lado de la pantalla empieza a dibujarse el siguiente: Cebollita, la Copa en andas, la Mano de Dios, el grito del 94, la palomita y muchos más.</p>
+    <p>Al final, sobre el blanco, se escribe a mano la firma: "Los armando".</p>
+  </div>
+  <figure>
+    <div class="pantalla"><video src="media/dieguito.mp4" poster="media/dieguito-poster.jpg" controls muted playsinline preload="metadata"></video></div>
+    <figcaption>Momento completo, 1:52.</figcaption>
+  </figure>
+</article>
+
+<!-- PARTE 4 -->
+<article class="bloque" id="b4" style="--c:var(--verde)">
+  <header>
+    <div class="top"><p class="num">PARTE 4</p><span class="chip prep"><i></i>En preparación</span></div>
+    <h2>Desafío Cumbia vs. Rock</h2>
+    <p class="lead">La banda partida al medio: de un lado rockeros, del otro cumbieros.</p>
+  </header>
+  <div class="texto">
+    <p>La pantalla se divide en diagonal. Del lado del rock: cuero, rulos, humo y luz fría. Del lado de la cumbia: camisas brillantes, lentes, flecos y cotillón dorado. Cada integrante tiene sus dos versiones, y la diagonal empuja hacia el lado que va ganando según lo que pase en vivo.</p>
+  </div>
+</article>
+
+<!-- PARTE 5 -->
+<article class="bloque" id="b5" style="--c:var(--rojo);border-image:linear-gradient(var(--rojo),var(--amarillo),var(--verde)) 1">
+  <header>
+    <div class="top"><p class="num">PARTE 5</p><span class="chip ok"><i></i>Primera versión</span></div>
+    <h2>Los mil caracoles</h2>
+    <p class="lead">El cierre: el logo de Armando convertido en veinte cosas distintas.</p>
+  </header>
+  <div class="texto">
+    <p>El caracol es el protagonista absoluto y cambia de forma todo el tiempo. Algunos en el mundo de la banda: pintado en fileteado sobre un camión en La Boca, como jarra en un bodegón, en el techo de un colectivo frente al Obelisco, como trapo en la tribuna, en la pantalla del escenario. Otros, más flasheros: de neón, de gelatina que tiembla, inflable sobre los techos, de vitral, de cromo que se derrite, de hielo bajo una aurora, de flores, holograma, videojuego, arrecife de coral, origami, galaxia. Y una torta con quince velitas.</p>
+    <p>Siempre se mueve, y siempre pasa algo raro atrás. Es un loop para los temas de saltar.</p>
+  </div>
+  <figure>
+    <div class="pantalla"><video src="media/logos-loop.mp4" poster="media/logos-poster.jpg" controls loop muted playsinline preload="metadata"></video></div>
+    <figcaption>El loop completo, 69 segundos.</figcaption>
+  </figure>
+</article>
+
+<footer>Armando 15 años · Visuales del show · avance de noviembre 2026</footer>
+</div>
+
+</body></html>
