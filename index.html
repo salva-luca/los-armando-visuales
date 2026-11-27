@@ -96,6 +96,19 @@ figcaption{font-size:13.5px;color:var(--tinta-2)}
 .refs-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .refs-mini img{aspect-ratio:16/9;object-fit:cover;width:100%}
 footer{font-size:13px;color:var(--tinta-2)}
+
+/* Bonus: sobreimpresión que se prende y se apaga encima del video */
+.con-sobre{position:relative}
+.con-sobre .sobre{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;opacity:0;transition:opacity .35s}
+.con-sobre.on .sobre{opacity:1}
+.interruptor{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--papel-2);padding:12px 14px;border-radius:10px}
+.interruptor p{font-size:14px;color:var(--tinta-2);flex:1 1 220px}
+.switch{display:inline-flex;align-items:center;gap:10px;font:600 14px/1 var(--texto);color:var(--tinta);background:var(--hoja);border:2px solid var(--tinta);border-radius:99px;padding:6px 14px 6px 6px;cursor:pointer}
+.switch .pista{width:38px;height:22px;border-radius:99px;background:var(--linea);position:relative;transition:background .2s}
+.switch .pista::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--hoja);box-shadow:0 1px 2px var(--sombra);transition:transform .2s}
+.switch[aria-pressed="true"] .pista{background:var(--rojo)}
+.switch[aria-pressed="true"] .pista::after{transform:translateX(16px)}
+.switch:focus-visible{outline:3px solid var(--amarillo);outline-offset:2px}
 </style>
 
 <div class="wrap">
@@ -256,8 +269,12 @@ footer{font-size:13px;color:var(--tinta-2)}
     <p>Es un comodín: puede ir de fondo en cualquier momento del show.</p>
   </div>
   <figure>
-    <div class="pantalla"><video src="media/caras-loop.mp4" poster="media/caras-poster.jpg" controls loop muted playsinline preload="metadata"></video></div>
-    <figcaption>El loop completo, 32 segundos.</figcaption>
+    <div class="interruptor">
+      <button type="button" class="switch" id="sobre-switch" aria-pressed="false" aria-controls="sobre-pantalla"><span class="pista" aria-hidden="true"></span><span id="sobre-txt">Sobreimpresión: apagada</span></button>
+      <p>Probá prenderla: encima del loop se puede sumar el texto "ARMANDO 15 AÑOS". Queda como opción para quien maneje las pantallas en vivo.</p>
+    </div>
+    <div class="pantalla con-sobre" id="sobre-pantalla"><video src="media/caras-loop.mp4" poster="media/caras-poster.jpg" controls loop muted playsinline preload="metadata"></video><img class="sobre" src="media/sobreimpresion-armando.png" alt="Texto ARMANDO 15 AÑOS en letras caladas blancas, encima del video"></div>
+    <figcaption>El loop completo, 32 segundos. La sobreimpresión se prende y se apaga con el botón de arriba.</figcaption>
   </figure>
 </article>
 
@@ -279,6 +296,18 @@ footer{font-size:13px;color:var(--tinta-2)}
     });
   }
   window.addEventListener('scroll',marcar,{passive:true}); marcar();
+})();
+</script>
+
+<script>
+(function(){
+  var b=document.getElementById('sobre-switch'), pant=document.getElementById('sobre-pantalla'), t=document.getElementById('sobre-txt');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',on); pant.classList.toggle('on',on);
+    t.textContent='Sobreimpresión: '+(on?'prendida':'apagada');
+  });
 })();
 </script>
 
