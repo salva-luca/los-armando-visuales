@@ -34,9 +34,17 @@ p{margin:0;max-width:66ch}
 .lead{font-size:18px;color:var(--tinta-2)}
 img,video{max-width:100%;display:block}
 a{color:inherit}
-nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;font-weight:500}
-nav a{text-decoration:none;border-bottom:2px solid var(--linea)}
-nav a:hover,nav a:focus-visible{border-color:var(--rojo);outline:none}
+/* Menú que acompaña el scroll: queda pegado arriba y marca la sección en la que estás */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  font-size:13.5px;font-weight:600;padding:10px 0;margin-block:-10px;
+  background:color-mix(in srgb,var(--papel) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav::-webkit-scrollbar{display:none}
+nav a{text-decoration:none;white-space:nowrap;padding:5px 11px;border-radius:99px;color:var(--tinta-2);transition:background .2s,color .2s}
+nav a:hover,nav a:focus-visible{color:var(--tinta);background:var(--papel-2);outline:none}
+nav a.activo{color:var(--hoja);background:var(--tinta)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--papel)}
+[id]{scroll-margin-top:64px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 /* Hero */
 .hero{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center}
@@ -257,5 +265,23 @@ footer{font-size:13px;color:var(--tinta-2)}
 
 <footer>Armando 15 años · Visuales del show · avance de noviembre 2026</footer>
 </div>
+
+<script>
+/* Marca en el menú la sección visible y la mantiene a la vista dentro del menú (en celular) */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var secciones=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  function marcar(){
+    var y=window.scrollY+120, actual=secciones[0];
+    secciones.forEach(function(sec){ if(sec.offsetTop<=y) actual=sec; });
+    links.forEach(function(a){
+      var on=a.getAttribute('href')==='#'+actual.id;
+      if(on && !a.classList.contains('activo')){ a.scrollIntoView({block:'nearest',inline:'center'}); }
+      a.classList.toggle('activo',on);
+    });
+  }
+  window.addEventListener('scroll',marcar,{passive:true}); marcar();
+})();
+</script>
 
 </body></html>
